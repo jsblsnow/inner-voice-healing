@@ -57,9 +57,6 @@ export default async function BlogPostPage({
             <h1 className="mt-4 font-[family-name:var(--font-display)] text-3xl leading-snug md:text-4xl">
               {post.title}
             </h1>
-            <p className="mt-4 text-sm text-[var(--color-fg-muted)]">
-              {post.date}
-            </p>
           </header>
 
           <div

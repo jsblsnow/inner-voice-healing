@@ -52,9 +52,6 @@ export function BlogList({ posts, totalPages, currentPage }: BlogListProps) {
             <p className="mt-2 text-sm font-light text-[var(--color-fg-muted)]">
               {post.excerpt}
             </p>
-            <p className="mt-4 text-xs text-[var(--color-fg-muted)]">
-              {post.date}
-            </p>
           </motion.a>
         ))}
       </motion.div>
