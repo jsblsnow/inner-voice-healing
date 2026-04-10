@@ -10,19 +10,19 @@ export function Hero() {
       {/* Floating orbs background */}
       <div className="pointer-events-none absolute inset-0" aria-hidden>
         <motion.div
-          animate={{ x: [0, 30, -20, 0], y: [0, -20, 15, 0] }}
-          transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-20 -right-20 h-[300px] w-[300px] rounded-full bg-[var(--color-accent)] opacity-[0.12] blur-[80px] md:h-[400px] md:w-[400px]"
+          animate={{ x: [0, 60, -40, 0], y: [0, -40, 30, 0] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -top-20 -right-20 h-[420px] w-[420px] rounded-full bg-[#97A88B] opacity-50 blur-[90px] md:h-[560px] md:w-[560px]"
         />
         <motion.div
-          animate={{ x: [0, -25, 20, 0], y: [0, 25, -15, 0] }}
-          transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -bottom-16 -left-16 h-[250px] w-[250px] rounded-full bg-[#B8C5A6] opacity-[0.14] blur-[70px] md:h-[350px] md:w-[350px]"
+          animate={{ x: [0, -50, 40, 0], y: [0, 50, -30, 0] }}
+          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -bottom-24 -left-24 h-[380px] w-[380px] rounded-full bg-[#7A9268] opacity-45 blur-[85px] md:h-[500px] md:w-[500px]"
         />
         <motion.div
-          animate={{ x: [0, 15, -15, 0], y: [0, -30, 10, 0] }}
-          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/3 left-[55%] h-[180px] w-[180px] rounded-full bg-[#C4D4B8] opacity-[0.10] blur-[60px] md:h-[250px] md:w-[250px]"
+          animate={{ x: [0, 35, -35, 0], y: [0, -50, 25, 0] }}
+          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-[20%] left-[55%] h-[260px] w-[260px] rounded-full bg-[#B8C9A2] opacity-40 blur-[70px] md:h-[340px] md:w-[340px]"
         />
       </div>
 
