@@ -1,18 +1,22 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const links = [
-  { label: "空白時間", href: "#programs" },
-  { label: "品牌故事", href: "#story" },
-  { label: "預約", href: "#booking" },
+  { label: "空白時間", href: "/#programs" },
+  { label: "品牌故事", href: "/#story" },
+  { label: "部落格", href: "/blog" },
+  { label: "預約", href: "/#booking" },
 ];
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const isHome = pathname === "/";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.8);
@@ -23,16 +27,15 @@ export function Navbar() {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-        scrolled
+        scrolled || !isHome
           ? "bg-[var(--color-bg)]/95 backdrop-blur-md border-b border-[var(--color-accent-soft)]"
           : "bg-transparent"
       }`}
     >
       <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
         <a
-          href="#"
+          href="/"
           className="font-[family-name:var(--font-display)] text-lg tracking-wide"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         >
           嚮語療癒
         </a>

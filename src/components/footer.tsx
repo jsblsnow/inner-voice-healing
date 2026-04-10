@@ -9,6 +9,10 @@ export function Footer() {
           部落格
         </a>
         <span>·</span>
+        <a href="/links" className="transition-opacity hover:opacity-100">
+          Links
+        </a>
+        <span>·</span>
         <a href="#" className="transition-opacity hover:opacity-100">
           LINE
         </a>

@@ -26,9 +26,21 @@ body {
 }
 
 /* Blog article typography */
+.prose h1,
+.prose h2,
+.prose h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
 .prose h2 {
+  font-size: 1.4rem;
   border-left: 3px solid var(--color-accent);
   padding-left: 0.75rem;
+}
+
+.prose h3 {
+  font-size: 1.15rem;
 }
 
 /* Respect reduced motion */
