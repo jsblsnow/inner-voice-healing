@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { FadeIn } from "./fade-in";
 import { structuredContainer, structuredChild } from "@/lib/animations";
+import { ImagePlaceholder } from "./image-placeholder";
 
 const steps = [
   "靜坐冥想",
@@ -59,20 +60,26 @@ export function CrystalJourney() {
             </div>
           </motion.div>
 
-          <motion.div variants={structuredChild}>
-            <p className="text-xs font-light uppercase tracking-wider text-[var(--color-fg-muted)]">
-              過程
-            </p>
-            <ol className="mt-4 space-y-4">
-              {steps.map((step, i) => (
-                <li key={step} className="flex items-start gap-4">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--color-accent)] text-xs text-[var(--color-accent)]">
-                    {i + 1}
-                  </span>
-                  <span className="pt-1 text-sm font-light">{step}</span>
-                </li>
-              ))}
-            </ol>
+          <motion.div variants={structuredChild} className="space-y-8">
+            <ImagePlaceholder
+              label="水晶 / 冥想空間"
+              aspect="square"
+            />
+            <div>
+              <p className="text-xs font-light uppercase tracking-wider text-[var(--color-fg-muted)]">
+                過程
+              </p>
+              <ol className="mt-4 space-y-4">
+                {steps.map((step, i) => (
+                  <li key={step} className="flex items-start gap-4">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--color-accent)] text-xs text-[var(--color-accent)]">
+                      {i + 1}
+                    </span>
+                    <span className="pt-1 text-sm font-light">{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </motion.div>
         </motion.div>
       </div>

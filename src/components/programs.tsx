@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { structuredContainer, structuredChild } from "@/lib/animations";
+import { ImagePlaceholder } from "./image-placeholder";
 
 const addons = ["頌缽放鬆", "芳療放鬆", "靈氣流動", "自然白噪音", "完全安靜"];
 
@@ -13,6 +14,7 @@ const programs = [
     description:
       "你可以躺著或坐著，我們一起安靜待著。我會在旁邊，慢慢平衡能量與脈輪。讓大腦按下空白鍵。",
     hasAddons: true,
+    image: "療癒空間 / 安靜角落",
   },
   {
     title: "半日",
@@ -20,6 +22,7 @@ const programs = [
     suited: ["想抽離生活幾個小時", "最近有點累", "想慢下來"],
     description: "幾個小時的安靜空間，一些簡單療癒，很多留白。沒有緊湊安排。",
     hasAddons: false,
+    image: "半日療癒空間",
   },
   {
     title: "兩日",
@@ -27,6 +30,7 @@ const programs = [
     suited: ["想真正離開原本節奏", "想重新整理自己"],
     description: "兩天的時間，慢慢抽離生活速度。有療癒，也有很多空白。",
     hasAddons: false,
+    image: "兩日旅程環境",
   },
 ];
 
@@ -49,8 +53,14 @@ export function Programs() {
             <motion.div
               key={p.title}
               variants={structuredChild}
-              className="rounded-2xl border border-[var(--color-accent-soft)] bg-[var(--color-bg)] p-8 transition-shadow hover:shadow-lg"
+              className="overflow-hidden rounded-2xl border border-[var(--color-accent-soft)] bg-[var(--color-bg)] transition-shadow hover:shadow-lg"
             >
+              <ImagePlaceholder
+                label={p.image}
+                aspect="video"
+                className="rounded-none border-0"
+              />
+              <div className="p-8">
               <div className="mb-6 h-[3px] w-12 rounded-full bg-[var(--color-accent)]" />
               <p className="text-sm font-light text-[var(--color-fg-muted)]">
                 {p.subtitle}
@@ -88,6 +98,7 @@ export function Programs() {
                   ))}
                 </div>
               )}
+              </div>
             </motion.div>
           ))}
         </motion.div>

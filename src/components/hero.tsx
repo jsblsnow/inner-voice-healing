@@ -1,17 +1,29 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ImageIcon } from "lucide-react";
 import { heroContainer, immersiveChild } from "@/lib/animations";
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-dvh flex-col items-center justify-center px-6 text-center">
+    <section className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-6 text-center">
+      {/* Background image placeholder */}
+      <div className="absolute inset-0 flex items-center justify-center border-b border-dashed border-[var(--color-accent)]/10 bg-[var(--color-accent-soft)]">
+        <div className="text-center opacity-20">
+          <ImageIcon size={48} className="mx-auto text-[var(--color-accent)]" />
+          <p className="mt-2 text-xs text-[var(--color-fg-muted)]">
+            Hero 背景圖片待補
+          </p>
+        </div>
+      </div>
+      {/* Content overlay */}
+      <div className="absolute inset-0 bg-[var(--color-bg)]/85" />
+
       <motion.div
         variants={heroContainer}
         initial="hidden"
         animate="visible"
-        className="max-w-xl"
+        className="relative z-10 max-w-xl"
       >
         <motion.h1
           variants={immersiveChild}
@@ -51,7 +63,7 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2, duration: 1 }}
-        className="absolute bottom-12"
+        className="absolute bottom-12 z-10"
       >
         <ChevronDown
           size={24}
