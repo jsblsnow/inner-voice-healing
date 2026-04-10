@@ -77,21 +77,23 @@ export default async function BlogPostPage({
           </div>
         </article>
 
-        {/* JSON-LD Article structured data */}
+        {/* JSON-LD structured data */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Article",
-              headline: post.title,
-              description: post.excerpt,
-              datePublished: post.date,
-              author: {
-                "@type": "Organization",
-                name: "嚮語療癒 Inner Voice Healing",
-              },
-            }),
+            __html: post.schema
+              ? post.schema
+              : JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "Article",
+                  headline: post.title,
+                  description: post.excerpt,
+                  datePublished: post.date,
+                  author: {
+                    "@type": "Organization",
+                    name: "嚮語療癒 Inner Voice Healing",
+                  },
+                }),
           }}
         />
       </main>

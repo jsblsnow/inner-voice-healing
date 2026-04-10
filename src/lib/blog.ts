@@ -1,3 +1,8 @@
+import fs from "fs";
+import path from "path";
+import matter from "gray-matter";
+import { marked } from "marked";
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -5,28 +10,58 @@ export interface BlogPost {
   tags: string[];
   excerpt: string;
   content: string;
+  schema?: string;
 }
 
-// Blog posts will be added here over time
-const posts: BlogPost[] = [];
+const CONTENT_DIR = path.join(process.cwd(), "content/blog");
+
+function loadPosts(): BlogPost[] {
+  if (!fs.existsSync(CONTENT_DIR)) return [];
+
+  const files = fs.readdirSync(CONTENT_DIR).filter((f) => f.endsWith(".md"));
+
+  return files.map((file) => {
+    const raw = fs.readFileSync(path.join(CONTENT_DIR, file), "utf-8");
+    const { data, content } = matter(raw);
+
+    return {
+      slug: data.slug || file.replace(/\.md$/, ""),
+      title: data.title || "",
+      date: String(data.date || ""),
+      tags: data.keywords || data.tags || [],
+      excerpt: data.description || "",
+      content: marked.parse(content, { async: false }) as string,
+      schema: data.schema || undefined,
+    };
+  });
+}
+
+let _cache: BlogPost[] | null = null;
+
+function getPosts(): BlogPost[] {
+  if (!_cache) {
+    _cache = loadPosts().sort(
+      (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+    );
+  }
+  return _cache;
+}
 
 export function getAllPosts(): BlogPost[] {
-  return [...posts].sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-  );
+  return getPosts();
 }
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
-  return posts.find((p) => p.slug === slug);
+  return getPosts().find((p) => p.slug === slug);
 }
 
 export function getAllSlugs(): string[] {
-  return posts.map((p) => p.slug);
+  return getPosts().map((p) => p.slug);
 }
 
 export function getAllTags(): string[] {
   const tags = new Set<string>();
-  posts.forEach((p) => p.tags.forEach((t) => tags.add(t)));
+  getPosts().forEach((p) => p.tags.forEach((t) => tags.add(t)));
   return Array.from(tags).sort();
 }
 
