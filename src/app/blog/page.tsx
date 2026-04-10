@@ -9,14 +9,8 @@ export const metadata: Metadata = {
   description: "關於安靜、空白、與回到自己的文字。",
 };
 
-export default async function BlogPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ page?: string }>;
-}) {
-  const params = await searchParams;
-  const page = Number(params.page) || 1;
-  const { posts, totalPages, currentPage } = getPaginatedPosts(page);
+export default function BlogPage() {
+  const { posts, totalPages, currentPage } = getPaginatedPosts(1);
 
   return (
     <>

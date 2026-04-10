@@ -65,7 +65,7 @@ export function getAllTags(): string[] {
   return Array.from(tags).sort();
 }
 
-const POSTS_PER_PAGE = 9;
+const POSTS_PER_PAGE = 24;
 
 export function getPaginatedPosts(page: number) {
   const all = getAllPosts();
