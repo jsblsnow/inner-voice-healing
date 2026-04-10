@@ -1,23 +1,30 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ChevronDown, ImageIcon } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { heroContainer, immersiveChild } from "@/lib/animations";
 
 export function Hero() {
   return (
     <section className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-6 text-center">
-      {/* Background image placeholder */}
-      <div className="absolute inset-0 flex items-center justify-center border-b border-dashed border-[var(--color-accent)]/10 bg-[var(--color-accent-soft)]">
-        <div className="text-center opacity-20">
-          <ImageIcon size={48} className="mx-auto text-[var(--color-accent)]" />
-          <p className="mt-2 text-xs text-[var(--color-fg-muted)]">
-            Hero 背景圖片待補
-          </p>
-        </div>
+      {/* Floating orbs background */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden>
+        <motion.div
+          animate={{ x: [0, 30, -20, 0], y: [0, -20, 15, 0] }}
+          transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -top-20 -right-20 h-[300px] w-[300px] rounded-full bg-[var(--color-accent)] opacity-[0.12] blur-[80px] md:h-[400px] md:w-[400px]"
+        />
+        <motion.div
+          animate={{ x: [0, -25, 20, 0], y: [0, 25, -15, 0] }}
+          transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -bottom-16 -left-16 h-[250px] w-[250px] rounded-full bg-[#B8C5A6] opacity-[0.14] blur-[70px] md:h-[350px] md:w-[350px]"
+        />
+        <motion.div
+          animate={{ x: [0, 15, -15, 0], y: [0, -30, 10, 0] }}
+          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-1/3 left-[55%] h-[180px] w-[180px] rounded-full bg-[#C4D4B8] opacity-[0.10] blur-[60px] md:h-[250px] md:w-[250px]"
+        />
       </div>
-      {/* Content overlay */}
-      <div className="absolute inset-0 bg-[var(--color-bg)]/85" />
 
       <motion.div
         variants={heroContainer}
