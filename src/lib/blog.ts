@@ -24,13 +24,16 @@ function loadPosts(): BlogPost[] {
     const raw = fs.readFileSync(path.join(CONTENT_DIR, file), "utf-8");
     const { data, content } = matter(raw);
 
+    // Strip leading h1 since the page already renders the title from frontmatter
+    const stripped = content.replace(/^\s*#\s+.*$/m, "").trimStart();
+
     return {
       slug: data.slug || file.replace(/\.md$/, ""),
       title: data.title || "",
       date: String(data.date || ""),
       tags: data.keywords || data.tags || [],
       excerpt: data.description || "",
-      content: marked.parse(content, { async: false }) as string,
+      content: marked.parse(stripped, { async: false }) as string,
       schema: data.schema || undefined,
     };
   });
